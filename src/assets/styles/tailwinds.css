@@ -1,0 +1,8 @@
+@import "tailwindcss";
+
+body {
+  padding: 0 !important;
+}
+#root {
+  @apply flex flex-col h-dvh;
+}
