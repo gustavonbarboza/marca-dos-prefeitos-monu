@@ -1,11 +1,27 @@
 import Layout from '@/components/Layout';
 
+import ImgInicio from '@/assets/images/img-inicio.svg';
+import Button from '@/components/Button';
+
 const Home = () => {
   return (
     <Layout>
-      <h1 className="text-4xl font-bold text-color-blue mb-6">
-        Queremos saber sua opinião sobre essa experiência!
-      </h1>
+      <div className='flex flex-col items-center justify-center h-full gap-8'>
+
+        <ImgInicio/>
+
+        <h1 className="text-[36px] text-center text-blue">
+          Queremos saber
+          <br /><strong className="font-[800]">sua opinião</strong>
+          <br />sobre essa 
+          <br />experiência!
+        </h1>
+
+        <div className="w-[200px]">
+          <Button>Iniciar</Button>
+        </div>
+
+      </div>
     </Layout>
   );
 };

@@ -10,20 +10,24 @@ interface LayoutProps {
 
 const Layout = ({ children }: LayoutProps) => {
   return (
-    <div className="flex justify-center min-h-screen">
-      <div className="w-full max-w-[800px] flex flex-col min-h-screen">
+    <div className="min-h-screen bg-black flex justify-center">
 
-        <HeaderSVG />
+      <div className="w-full max-w-[500px] bg-white flex flex-col">
+
+        <header>
+          <HeaderSVG className="w-full h-auto"/>
+        </header>
         
-        <main className="flex-1 flex items-center justify-center text-center">
+        <main className="flex-1">
           {children}
         </main>
         
-        <div className="flex justify-end mt-auto">
-          <FooterSVG className="flex justify-end" />
-        </div>
+        <footer className="flex justify-end">
+          <FooterSVG className="h-auto max-w-[250px]"/>
+        </footer>
 
       </div>
+      
     </div>
   );
 };
