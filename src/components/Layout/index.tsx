@@ -18,7 +18,7 @@ const Layout = ({ children }: LayoutProps) => {
           <HeaderSVG className="w-full h-auto"/>
         </header>
         
-        <main className="flex-1">
+        <main className="flex-1 px-8">
           {children}
         </main>
         
@@ -27,7 +27,7 @@ const Layout = ({ children }: LayoutProps) => {
         </footer>
 
       </div>
-      
+
     </div>
   );
 };

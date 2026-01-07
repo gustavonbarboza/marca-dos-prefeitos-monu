@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 
 import Inicial from '@/pages/Inicial';
+import Form from '@/pages/Form';
 
 const AppRouter = () => {
   return (
@@ -11,7 +12,8 @@ const AppRouter = () => {
       }}
     >
       <Routes>
-        <Route path="/" element={<Inicial />} />
+        <Route path="/inicio" element={<Inicial />} />
+        <Route path="/form" element={<Form />} />
         
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

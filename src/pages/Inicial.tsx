@@ -3,7 +3,7 @@ import Layout from '@/components/Layout';
 import ImgInicio from '@/assets/images/img-inicio.svg';
 import Button from '@/components/Button';
 
-const Home = () => {
+const Inicial = () => {
   return (
     <Layout>
       <div className='flex flex-col items-center justify-center h-full gap-8'>
@@ -26,4 +26,4 @@ const Home = () => {
   );
 };
 
-export default Home;
+export default Inicial;
