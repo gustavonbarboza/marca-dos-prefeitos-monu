@@ -13,33 +13,33 @@ export interface Question {
 export const quizQuestions: Question[] = [
   {
     id: 1,
-    title: "Como você avalia a gestão atual do seu município?",
-    type: "scale"
+    title: "Antes de participar desta experiência, já conhecia a marca Sebrae?",
+    type: "yes_no"
   },
   {
     id: 2, 
-    title: "Você está satisfeito com os serviços públicos oferecidos?",
+    title: "Você tem a intenção de iniciar ou continuar um relacionamento de cliente com o Sebrae?",
     type: "yes_no"
   },
   {
     id: 3,
-    title: "Qual é a principal necessidade da sua cidade atualmente?",
-    type: "text_large"
+    title: "De 1 a 10, em quanto você avalia esta experiência com a marca Sebrae?",
+    type: "scale"
   },
   {
     id: 4,
-    title: "Em que área você gostaria de ver mais investimentos?",
-    type: "text_small"
-  },
-  {
-    id: 5,
-    title: "Você recomendaria sua cidade para outras pessoas morarem?",
+    title: "Sua experiência foi positiva?",
     type: "yes_no"
   },
   {
-    id: 6,
-    title: "Deixe aqui suas sugestões para melhorar a gestão municipal:",
+    id: 5,
+    title: "Use de três a cinco palavras pra descrever sua experiência nesta ação.",
     type: "text_large"
+  },
+  {
+    id: 6,
+    title: "Em uma palavra, qual é seu sentimento quando pensa na marca Sebrae?",
+    type: "text_small"
   }
 ];
 

@@ -1,14 +1,14 @@
 import Layout from '@/components/Layout';
 
-import ImgInicio from '@/assets/images/img-inicio.svg';
+import ImgStart from '@/assets/images/img-start.svg';
 import Button from '@/components/Button';
 
-const Inicial = () => {
+const Start = () => {
   return (
     <Layout>
       <div className='flex flex-col items-center justify-center h-full gap-8'>
 
-        <ImgInicio/>
+        <ImgStart/>
 
         <h1 className="text-[36px] text-center text-blue">
           Queremos saber
@@ -26,4 +26,4 @@ const Inicial = () => {
   );
 };
 
-export default Inicial;
+export default Start;
