@@ -5,6 +5,7 @@ import Layout from '@/components/Layout';
 import SetaVoltar from '@/assets/images/img-seta-voltar.svg';
 import Input from '@/components/Input';
 import Checkbox from '@/components/Checkbox';
+import ButtonConfirm from '@/components/ButtonConfirm';
 
 const Form = () => {
   const [nome, setNome] = useState('');
@@ -13,21 +14,27 @@ const Form = () => {
   const [email, setEmail] = useState('');
   const [aceitouTermos, setAceitouTermos] = useState(false);
 
-  // const todosCamposPreenchidos = nome && cpf && telefone && email;
+  const todosCamposPreenchidos = nome && cpf && telefone && email;
 
-  // const handleConfirmar = () => {
-  //   console.log({
-  //     nome,
-  //     cpf,
-  //     telefone,
-  //     email,
-  //     aceitouTermos
-  //   });
-  // };
+  const handleConfirm = () => {
+    console.log({
+      nome,
+      cpf,
+      telefone,
+      email,
+      aceitouTermos
+    });
+  };
 
   return (
-    <Layout>
-      <div className='flex flex-col items-center h-full gap-8 color-green'>
+    <Layout
+      floatingButton={
+        todosCamposPreenchidos ? (
+          <ButtonConfirm onClick={handleConfirm}>confirmar</ButtonConfirm>
+        ) : undefined
+      }
+    >
+      <div className='flex flex-col items-center h-full gap-4 color-green'>
 
         <div className='w-full'>
           <button className='pl-8'>
@@ -67,3 +74,4 @@ const Form = () => {
 };
 
 export default Form;
+
