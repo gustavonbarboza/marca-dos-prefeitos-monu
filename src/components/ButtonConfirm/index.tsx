@@ -5,7 +5,7 @@ interface ButtonProps {
   onClick?: () => void;
 }
 
-const Button = ({ children, onClick }: ButtonProps) => {
+const ButtonConfirm = ({ children, onClick }: ButtonProps) => {
   return (
     <div className='max-w-[300px]'>
       <button 
@@ -23,4 +23,4 @@ const Button = ({ children, onClick }: ButtonProps) => {
   );
 };
 
-export default Button;
+export default ButtonConfirm;
