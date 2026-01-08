@@ -1,7 +1,10 @@
 import Layout from '@/components/Layout';
+
 import { total_questions } from '@/content/Form';
+
 import HeaderAsk from '@/components/HeaderAsk';
-import Button from '@/components/Button';
+import ButtonConfirm from '@/components/ButtonConfirm';
+
 import { useAsk } from '@/hooks/useAsk';
 
 const Ask = () => {
@@ -18,7 +21,13 @@ const Ask = () => {
   }
 
   return (
-    <Layout>
+    <Layout
+      floatingButton={
+        hasSelection ? (
+          <ButtonConfirm onClick={handleConfirm}>confirmar</ButtonConfirm>
+        ) : undefined
+      }
+    >
       <div className='flex flex-col items-center justify-center h-full gap-8 color-green'>
         
         <HeaderAsk id={question.id} quantity={total_questions} onBack={handleBack}/>
@@ -34,14 +43,6 @@ const Ask = () => {
           </div>
 
         </div>
-
-        {hasSelection && (
-          <div className='fixed bottom-4 right-4 z-50'>
-            <div className='max-w-[300px]'>
-              <Button onClick={handleConfirm}>Confirmar</Button>
-            </div>
-          </div>
-        )}
 
       </div>
     </Layout>

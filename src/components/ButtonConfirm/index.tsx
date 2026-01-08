@@ -1,20 +1,25 @@
+import { ReactNode } from 'react';
+
 interface ButtonProps {
+  children: ReactNode;
   onClick?: () => void;
 }
 
-const Button = ({ onClick }: ButtonProps) => {
+const Button = ({ children, onClick }: ButtonProps) => {
   return (
-    <button 
-      onClick={onClick}
-      className="w-full px-16 py-5 color-red text-white font-bold text-lg uppercase"
-      style={{
-        clipPath: 'polygon(15% 0%, 100% 0%, 100% 100%, 0% 100%)'
-      }}
-    >
-      <span className="block">
-        confirmar
-      </span>
-    </button>
+    <div className='max-w-[300px]'>
+      <button 
+        onClick={onClick}
+        className="w-full px-16 py-5 color-red text-white font-bold text-lg uppercase"
+        style={{
+          clipPath: 'polygon(15% 0%, 100% 0%, 100% 100%, 0% 100%)'
+        }}
+      >
+        <span className="block">
+          {children}
+        </span>
+      </button>
+    </div>
   );
 };
 
