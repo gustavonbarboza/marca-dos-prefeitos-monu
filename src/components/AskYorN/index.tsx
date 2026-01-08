@@ -1,16 +1,31 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 import Button from '@/components/Button';
 
-const AskYorN = () => {
-  const [selectedOption, setSelectedOption] = useState('');
+interface AskYorNProps {
+  onSelectionChange: (hasSelection: boolean) => void;
+  onAnswerChange: (answer: string) => void;
+  initialValue: string;
+}
+
+const AskYorN = ({ onSelectionChange, onAnswerChange, initialValue }: AskYorNProps) => {
+  const [selectedOption, setSelectedOption] = useState(initialValue);
+
+  useEffect(() => {
+    onSelectionChange(selectedOption !== '');
+  }, [selectedOption, onSelectionChange]);
+
+  const handleSelect = (option: string) => {
+    setSelectedOption(option);
+    onAnswerChange(option);
+  };
 
   return (
     <div className='flex flex-col items-center gap-2 mt-8'>
       <div className='w-[250px] ml-[16px]'>
         <Button 
           isSelected={selectedOption === 'sim'} 
-          onClick={() => setSelectedOption('sim')}
+          onClick={() => handleSelect('sim')}
         >
           Sim
         </Button>
@@ -18,7 +33,7 @@ const AskYorN = () => {
       <div className='w-[250px] -ml-[16px]'>
         <Button 
           isSelected={selectedOption === 'nao'} 
-          onClick={() => setSelectedOption('nao')}
+          onClick={() => handleSelect('nao')}
         >
           Não
         </Button>

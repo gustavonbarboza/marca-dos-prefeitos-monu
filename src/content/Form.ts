@@ -47,8 +47,4 @@ export const getQuestionById = (id: number): Question | undefined => {
   return quizQuestions.find(question => question.id === id);
 };
 
-export const isLastQuestion = (id: number): boolean => {
-  return id === quizQuestions.length;
-};
-
-export const TOTAL_QUESTIONS = quizQuestions.length;
+export const total_questions = quizQuestions.length;

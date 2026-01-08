@@ -1,31 +1,47 @@
 import Layout from '@/components/Layout';
-
+import { total_questions } from '@/content/Form';
 import HeaderAsk from '@/components/HeaderAsk';
-import AskYorN from '@/components/AskYorN';
-import AskScale from '@/components/AskScale';
-import AskTextL from '@/components/AskTextL';
-import AskTextS from '@/components/AskTextS';
+import Button from '@/components/Button';
+import { useAsk } from '@/hooks/useAsk';
 
 const Ask = () => {
+  const {
+    question,
+    hasSelection,
+    questionComponent,
+    handleBack,
+    handleConfirm,
+  } = useAsk();
+
+  if (!question) {
+    return <div>Pergunta não encontrada</div>;
+  }
 
   return (
     <Layout>
       <div className='flex flex-col items-center justify-center h-full gap-8 color-green'>
         
-        <HeaderAsk id={1} quantity={6}/>
+        <HeaderAsk id={question.id} quantity={total_questions} onBack={handleBack}/>
 
         <div className='px-6 flex flex-col items-center justify-center flex-1'>
 
           <h1 className="text-[28px] text-center text-blue max-w-[350px]">
-            Antes de participar desta experiência, já conhecia a marca Sebrae?
+            {question.title}
           </h1>
 
-          {/* <AskYorN /> */}
-          {/* <AskScale /> */}
-          {/* <AskTextL /> */}
-          <AskTextS />
+          <div key={question.id}>
+            {questionComponent}
+          </div>
 
         </div>
+
+        {hasSelection && (
+          <div className='fixed bottom-4 right-4 z-50'>
+            <div className='max-w-[300px]'>
+              <Button onClick={handleConfirm}>Confirmar</Button>
+            </div>
+          </div>
+        )}
 
       </div>
     </Layout>

@@ -6,9 +6,10 @@ import CircleStepMark from '@/assets/images/img-circle-step-mark.svg';
 interface HeaderAskProps {
   id: number;
   quantity: number;
+  onBack: () => void;
 }
 
-const HeaderAsk = ({ id, quantity }: HeaderAskProps) => {
+const HeaderAsk = ({ id, quantity, onBack }: HeaderAskProps) => {
 
   const circles = Array.from({ length: quantity }, (_, index) => index + 1);
 
@@ -17,7 +18,7 @@ const HeaderAsk = ({ id, quantity }: HeaderAskProps) => {
 
       <div className="w-10">
         {id > 1 && (
-          <button>
+          <button onClick={onBack}>
             <SetaVoltar className="w-10"/>
           </button>
         )}

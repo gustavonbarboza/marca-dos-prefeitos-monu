@@ -17,7 +17,7 @@ const AppRouter = () => {
         <Route path="/start" element={<Start />} />
         <Route path="/form" element={<Form />} />
         <Route path="/end" element={<End />} />
-        <Route path="/ask" element={<Ask />} />
+        <Route path="/ask" element={<Ask/>} />
         
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
