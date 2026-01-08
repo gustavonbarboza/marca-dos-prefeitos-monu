@@ -1,27 +1,11 @@
-import { useState } from 'react';
-
-import Button from '@/components/Button';
+import Input from '../Input';
 
 const AskTextL = () => {
-  const [selectedOption, setSelectedOption] = useState('');
 
   return (
-    <div className='flex flex-col items-center gap-2 mt-8'>
-      <div className='w-[250px] ml-[16px]'>
-        <Button 
-          isSelected={selectedOption === 'sim'} 
-          onClick={() => setSelectedOption('sim')}
-        >
-          Sim
-        </Button>
-      </div>
-      <div className='w-[250px] -ml-[16px]'>
-        <Button 
-          isSelected={selectedOption === 'nao'} 
-          onClick={() => setSelectedOption('nao')}
-        >
-          Não
-        </Button>
+    <div className='mt-8'>
+      <div className='w-[250px]'>
+        <Input tipo="texto" placeholder='Descreva em até três palavras'/>
       </div>
     </div>
   );

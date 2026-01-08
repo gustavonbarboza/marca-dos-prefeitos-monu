@@ -43,12 +43,12 @@ const Form = () => {
           </div>
 
           <div className='flex flex-col items-center max-w-[350px] gap-4'>
-            <Input tipo="Nome" value={nome} onChange={setNome} />
+            <Input tipo="Nome" value={nome} onChange={setNome} placeholder='Nome' />
             <div className='flex gap-4'>
-              <Input tipo="CPF" value={cpf} onChange={setCpf} />
-              <Input tipo="Telefone" value={telefone} onChange={setTelefone} />
+              <Input tipo="CPF" value={cpf} onChange={setCpf} placeholder='CPF'/>
+              <Input tipo="Telefone" value={telefone} onChange={setTelefone} placeholder='Telefone' />
             </div>
-            <Input tipo="E-mail" value={email} onChange={setEmail} />
+            <Input tipo="E-mail" value={email} onChange={setEmail} placeholder='E-mail' />
           </div>
 
           <div className='mt-8'>

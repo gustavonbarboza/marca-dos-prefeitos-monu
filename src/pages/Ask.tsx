@@ -3,6 +3,8 @@ import Layout from '@/components/Layout';
 import HeaderAsk from '@/components/HeaderAsk';
 import AskYorN from '@/components/AskYorN';
 import AskScale from '@/components/AskScale';
+import AskTextL from '@/components/AskTextL';
+import AskTextS from '@/components/AskTextS';
 
 const Ask = () => {
 
@@ -19,7 +21,9 @@ const Ask = () => {
           </h1>
 
           {/* <AskYorN /> */}
-          <AskScale />
+          {/* <AskScale /> */}
+          {/* <AskTextL /> */}
+          <AskTextS />
 
         </div>
 
