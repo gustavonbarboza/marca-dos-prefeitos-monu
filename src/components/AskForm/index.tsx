@@ -9,12 +9,28 @@ interface AskFormProps {
   initialValue?: string;
 }
 
-const AskForm = ({ onSelectionChange, onAnswerChange }: AskFormProps) => {
+const AskForm = ({ onSelectionChange, onAnswerChange, initialValue }: AskFormProps) => {
   const [nome, setNome] = useState('');
   const [cpf, setCpf] = useState('');
   const [telefone, setTelefone] = useState('');
   const [email, setEmail] = useState('');
   const [aceitouTermos, setAceitouTermos] = useState(false);
+
+  // Carrega dados salvos quando voltar ao formulário
+  useEffect(() => {
+    if (initialValue) {
+      try {
+        const data = JSON.parse(initialValue);
+        if (data.nome) setNome(data.nome);
+        if (data.cpf) setCpf(data.cpf);
+        if (data.telefone) setTelefone(data.telefone);
+        if (data.email) setEmail(data.email);
+        if (data.aceitouTermos !== undefined) setAceitouTermos(data.aceitouTermos);
+      } catch (e) {
+        console.log('Erro ao carregar dados salvos');
+      }
+    }
+  }, [initialValue]);
 
   const todosCamposPreenchidos = !!nome && !!cpf && !!telefone && !!email;
 
