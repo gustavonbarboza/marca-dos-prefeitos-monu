@@ -33,11 +33,11 @@ export const useQuizState = () => {
   };
 
   return {
-    currentQuestionId,     // ID da pergunta atual
-    answers,              // Todas as respostas salvas
-    currentAnswer,        // Resposta da pergunta atual
-    updateAnswer,         // Função para salvar resposta
-    goToQuestion,         // Função para ir para pergunta específica
+    currentQuestionId, // ID da pergunta atual
+    answers, // Todas as respostas salvas
+    currentAnswer, // Resposta da pergunta atual
+    updateAnswer, // Função para salvar resposta
+    goToQuestion, // Função para ir para pergunta específica
     setCurrentQuestionId, // Função direta para mudar pergunta
   };
 };
