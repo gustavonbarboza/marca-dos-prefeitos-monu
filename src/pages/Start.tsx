@@ -1,8 +1,16 @@
+import Layout from '@/components/Layout';
+
 import ImgStart from '@/assets/images/img-start.svg';
 import Button from '@/components/Button';
 
-const Start = () => {
+
+interface StartProps {
+  onStart: () => void;
+}
+
+const Start = ({ onStart }: StartProps) => {
   return (
+    <Layout>
       <div className='flex flex-col items-center justify-center h-full gap-8'>
 
         <ImgStart/>
@@ -15,10 +23,11 @@ const Start = () => {
         </h1>
 
         <div className="w-[200px]">
-          <Button>Iniciar</Button>
+          <Button onClick={onStart}>Iniciar</Button>
         </div>
 
       </div>
+    </Layout>
   );
 };
 

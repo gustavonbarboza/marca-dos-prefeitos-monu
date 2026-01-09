@@ -1,20 +1,24 @@
 import Layout from '@/components/Layout';
 
-import { total_questions } from '@/content/Form';
+import { total_questions } from '@/content/Data';
 
 import HeaderAsk from '@/components/HeaderAsk';
 import ButtonConfirm from '@/components/ButtonConfirm';
 
 import { useAsk } from '@/hooks/useAsk';
 
-const Ask = () => {
+interface AskProps {
+  onFinish?: () => void;
+}
+
+const Ask = ({ onFinish }: AskProps) => {
   const {
     question,
     hasSelection,
     questionComponent,
     handleBack,
     handleConfirm,
-  } = useAsk();
+  } = useAsk({ onFinish });
 
   if (!question) {
     return <div>Pergunta não encontrada</div>;

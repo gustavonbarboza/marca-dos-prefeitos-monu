@@ -1,13 +1,13 @@
 import { useState, useEffect } from 'react';
-import Input from '../Input';
+import Input from '../../Input';
 
-interface AskTextSProps {
+interface AskTextLProps {
   onSelectionChange: (hasSelection: boolean) => void;
   onAnswerChange: (answer: string) => void;
   initialValue: string;
 }
 
-const AskTextS = ({ onSelectionChange, onAnswerChange, initialValue }: AskTextSProps) => {
+const AskTextL = ({ onSelectionChange, onAnswerChange, initialValue }: AskTextLProps) => {
   const [inputValue, setInputValue] = useState(initialValue);
 
   const handleInputChange = (value: string) => {
@@ -23,8 +23,8 @@ const AskTextS = ({ onSelectionChange, onAnswerChange, initialValue }: AskTextSP
     <div className='mt-8'>
       <div className='w-[250px]'>
         <Input 
-          tipo="Palavra" 
-          placeholder='Descreva em uma palavra'
+          tipo="texto" 
+          placeholder='Descreva em até três palavras'
           value={inputValue}
           onChange={handleInputChange}
         />
@@ -33,4 +33,4 @@ const AskTextS = ({ onSelectionChange, onAnswerChange, initialValue }: AskTextSP
   );
 };
 
-export default AskTextS;
+export default AskTextL;

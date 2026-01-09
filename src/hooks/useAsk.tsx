@@ -1,13 +1,17 @@
 import { useState } from 'react';
-import { getQuestionById, total_questions } from '@/content/Form';
+import { getQuestionById, total_questions } from '@/content/Data';
 
-import AskYorN from '@/components/AskYorN';
-import AskScale from '@/components/AskScale';
-import AskTextL from '@/components/AskTextL';
-import AskTextS from '@/components/AskTextS';
-import AskForm from '@/components/AskForm';
+import YesNo from '@/components/Ask/YesNo';
+import Scale from '@/components/Ask/Scale';
+import TextLarge from '@/components/Ask/TextLarge';
+import TextSmall from '@/components/Ask/TextSmall';
+import Form from '@/components/Ask/Form';
 
-export const useAsk = () => {
+interface UseAskProps {
+  onFinish?: () => void;
+}
+
+export const useAsk = ({ onFinish }: UseAskProps = {}) => {
   const [currentQuestionId, setCurrentQuestionId] = useState(0);
   const [hasSelection, setHasSelection] = useState(false);
   const [answers, setAnswers] = useState<Record<number, string>>({});
@@ -46,7 +50,9 @@ export const useAsk = () => {
     } else {
       console.log('Quiz finalizado!');
       console.log('Respostas:', answers);
-      // Aqui você pode adicionar lógica para navegar para a página de fim
+      if (onFinish) {
+        onFinish();
+      }
     }
   };
 
@@ -62,15 +68,15 @@ export const useAsk = () => {
 
     switch (question.type) {
       case 'form':
-        return <AskForm {...commonProps} />;
+        return <Form {...commonProps} />;
       case 'yes_no':
-        return <AskYorN {...commonProps} />;
+        return <YesNo {...commonProps} />;
       case 'scale':
-        return <AskScale {...commonProps} />;
+        return <Scale {...commonProps} />;
       case 'text_large':
-        return <AskTextL {...commonProps} />;
+        return <TextLarge {...commonProps} />;
       case 'text_small':
-        return <AskTextS {...commonProps} />;
+        return <TextSmall {...commonProps} />;
       default:
         return null;
     }
