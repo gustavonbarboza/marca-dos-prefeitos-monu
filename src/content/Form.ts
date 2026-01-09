@@ -1,4 +1,5 @@
 export type QuestionType = 
+  | 'form'
   | 'yes_no'
   | 'scale'
   | 'text_large'
@@ -11,6 +12,11 @@ export interface Question {
 }
 
 export const quizQuestions: Question[] = [
+  {
+    id: 0,
+    title: "Vamos dar início à sua jornada!",
+    type: "form"
+  },
   {
     id: 1,
     title: "Antes de participar desta experiência, já conhecia a marca Sebrae?",
