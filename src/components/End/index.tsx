@@ -1,5 +1,3 @@
-import Layout from '@/components/Layout';
-
 import ImgEnd from '@/assets/images/img-end.svg';
 
 import ImgFacebook from '@/assets/images/img-qrcode-facebook.svg';
@@ -10,7 +8,6 @@ import ImgTiktok from '@/assets/images/img-qrcode-tiktok.svg';
 
 const End = () => {
   return (
-    <Layout>
       <div className='flex flex-col items-center justify-center h-full gap-2'>
         
         <ImgEnd className="w-28 h-auto"/>
@@ -33,7 +30,6 @@ const End = () => {
         </div>
 
       </div>
-    </Layout>
   );
 };
 

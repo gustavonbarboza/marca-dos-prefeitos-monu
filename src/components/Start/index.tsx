@@ -1,11 +1,8 @@
-import Layout from '@/components/Layout';
-
 import ImgStart from '@/assets/images/img-start.svg';
 import Button from '@/components/Button';
 
 const Start = () => {
   return (
-    <Layout>
       <div className='flex flex-col items-center justify-center h-full gap-8'>
 
         <ImgStart/>
@@ -22,7 +19,6 @@ const Start = () => {
         </div>
 
       </div>
-    </Layout>
   );
 };
 
