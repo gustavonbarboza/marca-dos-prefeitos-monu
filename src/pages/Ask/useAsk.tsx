@@ -56,9 +56,9 @@ export const useAsk = ({ onFinish }: UseAskProps = {}) => {
 
   return {
     question,
-    hasSelection,       // Se deve mostrar botão confirmar
-    questionComponent,  // Componente React para renderizar
-    handleBack,         // Função para voltar
-    handleConfirm: handleNext, // Função para confirmar/avançar (mantém nome original)
+    hasSelection,
+    questionComponent,
+    handleBack,
+    handleConfirm: handleNext,
   };
 };
