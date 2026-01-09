@@ -5,7 +5,7 @@ import { total_questions } from '@/content/Data';
 import HeaderAsk from '@/components/HeaderAsk';
 import Button from '@/components/Button';
 
-import { useAsk } from '@/hooks/useAsk';
+import { useAsk } from './useAsk';
 
 interface AskProps {
   onFinish?: () => void;
