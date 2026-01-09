@@ -1,4 +1,5 @@
 import YesNo from '@/components/Ask/YesNo';
+import Justify from '@/components/Ask/Justify';
 import Scale from '@/components/Ask/Scale';
 import TextLarge from '@/components/Ask/TextLarge';
 import TextSmall from '@/components/Ask/TextSmall';
@@ -36,6 +37,8 @@ export const useQuestionRenderer = ({
         return <Form {...commonProps} />;
       case 'yes_no':
         return <YesNo {...commonProps} />;
+      case 'justify':
+        return <Justify {...commonProps} />;
       case 'scale':
         return <Scale {...commonProps} />;
       case 'text_large':

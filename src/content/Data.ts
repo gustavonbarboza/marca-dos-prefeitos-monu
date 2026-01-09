@@ -1,6 +1,7 @@
 export type QuestionType = 
   | 'form'
   | 'yes_no'
+  | 'justify'
   | 'scale'
   | 'text_large'
   | 'text_small';
@@ -35,7 +36,7 @@ export const quizQuestions: Question[] = [
   {
     id: 4,
     title: "Sua experiência foi positiva?",
-    type: "yes_no"
+    type: "justify"
   },
   {
     id: 5,
