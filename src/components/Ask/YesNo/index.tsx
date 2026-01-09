@@ -24,6 +24,7 @@ const AskYorN = ({ onSelectionChange, onAnswerChange, initialValue }: AskYorNPro
     <div className='flex flex-col items-center gap-2 mt-8'>
       <div className='w-[250px] ml-[16px]'>
         <Button 
+          variant="normal"
           isSelected={selectedOption === 'sim'} 
           onClick={() => handleSelect('sim')}
         >
@@ -32,6 +33,7 @@ const AskYorN = ({ onSelectionChange, onAnswerChange, initialValue }: AskYorNPro
       </div>
       <div className='w-[250px] -ml-[16px]'>
         <Button 
+          variant="normal"
           isSelected={selectedOption === 'nao'} 
           onClick={() => handleSelect('nao')}
         >

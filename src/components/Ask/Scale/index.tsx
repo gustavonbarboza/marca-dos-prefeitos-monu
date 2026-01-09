@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 
-import SmallButton from '@/components/SmallButton';
+import Button from '@/components/Button';
 
 interface AskScaleProps {
   onSelectionChange: (hasSelection: boolean) => void;
@@ -24,12 +24,13 @@ const AskScale = ({ onSelectionChange, onAnswerChange, initialValue }: AskScaleP
     <div className='flex flex-wrap justify-center gap-1 mt-8'>
       {[...Array(10)].map((_, i) => (
         <div key={i + 1} className='w-[28px]'>
-          <SmallButton 
+          <Button 
+            variant="small"
             isSelected={selectedOption === (i + 1).toString()} 
             onClick={() => handleSelect((i + 1).toString())}
           >
             {i + 1}
-          </SmallButton>
+          </Button>
         </div>
       ))}
     </div>

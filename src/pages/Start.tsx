@@ -23,7 +23,7 @@ const Start = ({ onStart }: StartProps) => {
         </h1>
 
         <div className="w-[200px]">
-          <Button onClick={onStart}>Iniciar</Button>
+          <Button variant="normal" onClick={onStart}>Iniciar</Button>
         </div>
 
       </div>

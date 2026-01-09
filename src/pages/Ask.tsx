@@ -3,7 +3,7 @@ import Layout from '@/components/Layout';
 import { total_questions } from '@/content/Data';
 
 import HeaderAsk from '@/components/HeaderAsk';
-import ButtonConfirm from '@/components/ButtonConfirm';
+import Button from '@/components/Button';
 
 import { useAsk } from '@/hooks/useAsk';
 
@@ -30,7 +30,7 @@ const Ask = ({ onFinish }: AskProps) => {
     <Layout
       floatingButton={
         hasSelection ? (
-          <ButtonConfirm onClick={handleConfirm}>confirmar</ButtonConfirm>
+          <Button variant="confirm" onClick={handleConfirm}>confirmar</Button>
         ) : undefined
       }
     >
