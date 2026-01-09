@@ -20,6 +20,8 @@ const Ask = () => {
     return <div>Pergunta não encontrada</div>;
   }
 
+  const isFormStep = question.id === 0;
+
   return (
     <Layout
       floatingButton={
@@ -30,7 +32,9 @@ const Ask = () => {
     >
       <div className='flex flex-col items-center justify-center h-full gap-8 color-green'>
         
-        <HeaderAsk id={question.id} quantity={total_questions} onBack={handleBack}/>
+        {!isFormStep && (
+          <HeaderAsk id={question.id} quantity={total_questions} onBack={handleBack}/>
+        )}
 
         <div className='px-6 flex flex-col items-center justify-center flex-1'>
 

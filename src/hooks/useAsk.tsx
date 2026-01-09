@@ -5,9 +5,10 @@ import AskYorN from '@/components/AskYorN';
 import AskScale from '@/components/AskScale';
 import AskTextL from '@/components/AskTextL';
 import AskTextS from '@/components/AskTextS';
+import AskForm from '@/components/AskForm';
 
 export const useAsk = () => {
-  const [currentQuestionId, setCurrentQuestionId] = useState(1);
+  const [currentQuestionId, setCurrentQuestionId] = useState(0);
   const [hasSelection, setHasSelection] = useState(false);
   const [answers, setAnswers] = useState<Record<number, string>>({});
   
@@ -29,7 +30,7 @@ export const useAsk = () => {
 
   // Função para fazer o botão voltar, e ele verifica se já tinha uma resposta salva anteriormente
   const handleBack = () => {
-    if (currentQuestionId > 1) {
+    if (currentQuestionId > 0) {
       setCurrentQuestionId(currentQuestionId - 1);
       const previousAnswer = answers[currentQuestionId - 1];
       setHasSelection(previousAnswer !== undefined && previousAnswer !== '');
@@ -38,13 +39,14 @@ export const useAsk = () => {
 
   // Função para avançar para a proxima pergunta
   const handleConfirm = () => {
-    if (currentQuestionId < total_questions) {
+    if (currentQuestionId < total_questions - 1) { // -1 porque o array começa em 0
       setCurrentQuestionId(currentQuestionId + 1);
       const nextAnswer = answers[currentQuestionId + 1];
       setHasSelection(nextAnswer !== undefined && nextAnswer !== '');
     } else {
       console.log('Quiz finalizado!');
       console.log('Respostas:', answers);
+      // Aqui você pode adicionar lógica para navegar para a página de fim
     }
   };
 
@@ -59,6 +61,8 @@ export const useAsk = () => {
     };
 
     switch (question.type) {
+      case 'form':
+        return <AskForm {...commonProps} />;
       case 'yes_no':
         return <AskYorN {...commonProps} />;
       case 'scale':
